@@ -5,9 +5,40 @@ import { setSound } from '../lib/sound'
 import { languages, setLang, useLang, useT } from '../i18n'
 import type { Lang } from '../i18n'
 
+/** Height at which the bar's words sit. */
+const LINE = 32
+const alpha = (q: string) => Number(getComputedStyle(document.querySelector(q)!).opacity)
+
+/** Whether the picture right behind the bar is light. The bar takes on its colour, so it never lies across a scene as a slab. */
+function lightBehind() {
+  const here = [...document.querySelectorAll<HTMLElement>('main > section')].filter((s) => {
+    const r = s.getBoundingClientRect()
+    return r.top <= LINE && r.bottom > LINE
+  })
+  // The last scene opens on top of the one before it, so it is asked first.
+  for (const s of here.reverse()) {
+    if (s.id === 'contact') {
+      const paper = s.querySelector('.co-paper')!.getBoundingClientRect().top
+      if (paper + parseFloat(getComputedStyle(s.querySelector('.co-paper')!, '::before').top) <= LINE) return true
+      if (sceneTop(s) <= LINE) return alpha('.co-white') > 0.5
+    } else if (s.id === 'top') return alpha('.aw-white') > 0.5
+    else if (s.id === 'intro') {
+      const lamp = s.querySelector<HTMLElement>('.cr-light')!
+      const r = lamp.getBoundingClientRect()
+      const cut = parseFloat(/inset\(([\d.]+)%/.exec(getComputedStyle(lamp).clipPath)?.[1] ?? '0') / 100
+      return r.top + r.height * cut <= LINE && r.bottom > LINE
+    } else if (s.id === 'story') {
+      const strip = s.querySelector('.strip-b')!.getBoundingClientRect()
+      return !strip.height || strip.top > LINE
+    } else return false
+  }
+  return false
+}
+
 /** Where the playhead is: index of the running scene, and how far through it we are. */
 function usePlayhead(onProgress: (i: number, p: number) => void) {
   const [active, setActive] = useState(-1)
+  const [light, setLight] = useState(false)
   const cb = useRef(onProgress)
   useEffect(() => {
     cb.current = onProgress
@@ -27,19 +58,27 @@ function usePlayhead(onProgress: (i: number, p: number) => void) {
         }
       })
       setActive(idx)
+      setLight(lightBehind())
       cb.current(idx, p)
     }
-    const on = () => (raf ||= requestAnimationFrame(read))
+    // Scenes glide on for a moment after the scroll has stopped, so it looks once more when they have settled.
+    let late = 0
+    const on = () => {
+      raf ||= requestAnimationFrame(read)
+      clearTimeout(late)
+      late = window.setTimeout(read, 600)
+    }
     read()
     addEventListener('scroll', on, { passive: true })
     addEventListener('resize', on)
     return () => {
       cancelAnimationFrame(raf)
+      clearTimeout(late)
       removeEventListener('scroll', on)
       removeEventListener('resize', on)
     }
   }, [])
-  return active
+  return { active, light }
 }
 
 const langs = Object.keys(languages) as Lang[]
@@ -66,9 +105,9 @@ export default function Nav() {
   const [menu, setMenu] = useState(false)
   const [tucked, setTucked] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
-  const heads = useRef<HTMLDivElement>(null)
+  const heads = useRef<HTMLElement>(null)
 
-  const active = usePlayhead((i, p) => {
+  const { active, light } = usePlayhead((i, p) => {
     heads.current?.querySelectorAll<HTMLElement>('i').forEach((el, k) => {
       el.style.transform = `scaleX(${k < i ? 0 : k === i ? p : 0})`
     })
@@ -79,7 +118,7 @@ export default function Nav() {
     else dialog.current?.close()
   }, [menu])
 
-  // On small screens the bar gets out of the way while you read on, and returns when you look back.
+  // The bar gets out of the way while you read on, and returns when you look back or reach for it.
   useEffect(() => {
     let last = scrollY
     const on = () => {
@@ -87,8 +126,13 @@ export default function Nav() {
       setTucked(scrollY > last && scrollY > 200)
       last = scrollY
     }
+    const reach = (e: PointerEvent) => e.pointerType === 'mouse' && e.clientY < 72 && setTucked(false)
     addEventListener('scroll', on, { passive: true })
-    return () => removeEventListener('scroll', on)
+    addEventListener('pointermove', reach, { passive: true })
+    return () => {
+      removeEventListener('scroll', on)
+      removeEventListener('pointermove', reach)
+    }
   }, [])
 
   // V picks the viewfinder up and puts it down.
@@ -113,26 +157,32 @@ export default function Nav() {
   const toggles = (
     <>
       <button className="toggle" aria-pressed={sound} onClick={toggleSound}>
-        <span className="toggle-track" aria-hidden="true" />
-        {t.nav.sound}
+        <span className="ico ico-sound" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="toggle-name">{t.nav.sound}</span>
       </button>
       <button className="toggle" aria-pressed={viewfinder} onClick={toggleVf} aria-keyshortcuts="v">
-        <span className="toggle-track" aria-hidden="true" />
-        {t.nav.viewfinder}
+        <span className="ico ico-finder" aria-hidden="true" />
+        <span className="toggle-name">{t.nav.viewfinder}</span>
       </button>
     </>
   )
 
   return (
     <>
-      <header className={`nav ${phase === 'title' ? 'is-in' : ''} ${active >= 0 ? 'is-matte' : ''} ${tucked ? 'is-tucked' : ''}`} inert={phase !== 'title'}>
+      <header className={`nav ${phase === 'title' ? 'is-in' : ''} ${light ? 'is-light' : active < 0 ? 'is-first' : ''} ${tucked ? 'is-tucked' : ''}`} inert={phase !== 'title'}>
         <a className="nav-logo" href="#top" onClick={(e) => (e.preventDefault(), scrollTo({ top: 0, behavior: 'smooth' }))}>
           {t.name.short}
         </a>
-        <nav aria-label={t.nav.label}>
+        <nav aria-label={t.nav.label} ref={heads}>
           {scenes.map((s, i) => (
             <a key={s.id} href={`#${s.id}`} aria-current={i === active ? 'true' : undefined} onClick={(e) => (e.preventDefault(), go(s.id, s.land))}>
-              <span>{s.no}</span> {t.nav.scenes[s.id]}
+              {t.nav.scenes[s.id]}
+              <i />
             </a>
           ))}
         </nav>
@@ -147,28 +197,6 @@ export default function Nav() {
           </button>
         </div>
       </header>
-
-      {/* Same grid, unblended, so the red playhead stays red over light scenes. */}
-      <div className={`nav nav-heads ${phase === 'title' ? 'is-in' : ''}`} ref={heads} aria-hidden="true">
-        <span className="nav-logo">{t.name.short}</span>
-        <nav>
-          {scenes.map((s) => (
-            <b key={s.id}>
-              <span>{s.no}</span> {t.nav.scenes[s.id]}
-              <i />
-            </b>
-          ))}
-        </nav>
-        <div className="nav-tools">
-          <span className="toggle"><span className="toggle-track" />{t.nav.sound}</span>
-          <span className="toggle"><span className="toggle-track" />{t.nav.viewfinder}</span>
-          <span className="langs">
-            {langs.map((l) => (
-              <span key={l}>{languages[l].label}</span>
-            ))}
-          </span>
-        </div>
-      </div>
 
       <dialog className="menu" ref={dialog} onClose={() => setMenu(false)} aria-label={t.nav.label}>
         <button className="menu-close" onClick={() => setMenu(false)}>
