@@ -1,0 +1,86 @@
+/* ---------- navigation ---------- */
+.nav {
+  position: fixed; inset: 0 0 auto; z-index: 50; height: 64px; padding: 0 var(--edge);
+  display: flex; align-items: center; justify-content: space-between; gap: 32px;
+  font: 400 12px/1 var(--mono); letter-spacing: 0.02em; text-transform: uppercase; color: var(--bone);
+  mix-blend-mode: difference; opacity: 0; transition: opacity 0.8s;
+}
+.nav.is-in { opacity: 1; }
+/* Past the opening the bar is the black edge of the film frame, so nothing scrolls through the words. */
+.nav.is-matte { background: var(--black); mix-blend-mode: normal; }
+.nav-logo { font: italic 500 21px/1 var(--display); text-transform: none; letter-spacing: 0; white-space: nowrap; }
+.nav nav { display: flex; gap: clamp(16px, 2.6vw, 40px); }
+.nav nav > * { position: relative; padding: 12px 0; font-weight: 400; opacity: 0.72; transition: opacity 0.25s; white-space: nowrap; }
+.nav nav > [aria-current] { opacity: 1; } @media (hover: hover) { .nav nav > *:hover { opacity: 1; } }
+.nav-tools { display: flex; gap: 22px; }
+.nav-small { display: none; align-items: center; gap: 6px; }
+.nav-small .langs > * { padding: 14px 8px; }
+.nav-menu { font: inherit; text-transform: inherit; padding: 14px 0 14px 14px; }
+.nav-heads { z-index: 51; mix-blend-mode: normal; pointer-events: none; color: transparent; }
+.nav-heads nav > * { opacity: 1; }
+.nav-heads i { position: absolute; inset: auto 0 5px; height: 2px; background: var(--red-lit); transform: scaleX(0); transform-origin: 0 50%; }
+
+.langs { display: flex; }
+.langs > * { padding: 12px 6px; font: inherit; letter-spacing: inherit; opacity: 0.6; }
+.langs > :last-child { margin-right: -6px; }
+.langs > [aria-pressed='true'] { opacity: 1; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+@media (hover: hover) { .langs > :hover { opacity: 1; } }
+
+.toggle { display: inline-flex; align-items: center; gap: 9px; padding: 12px 0; text-transform: inherit; font: inherit; letter-spacing: inherit; }
+.toggle-track { width: 24px; height: 12px; border: 1px solid currentColor; position: relative; }
+.toggle-track::after { content: ''; position: absolute; inset: 2px 12px 2px 2px; background: currentColor; transition: transform 0.25s var(--out); }
+.toggle[aria-pressed='true'] .toggle-track::after { transform: translateX(10px); }
+.nav-heads .toggle-track { border-color: transparent; }
+.nav-heads .toggle-track::after { background: none; }
+
+.menu { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 20px var(--edge) 32px; background: var(--black); color: var(--bone); }
+.menu[open] { display: flex; flex-direction: column; justify-content: space-between; animation: menu-in 0.45s var(--out); }
+@keyframes menu-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+.menu-close { align-self: flex-end; font: 400 13px/1 var(--mono); padding: 14px 0 14px 14px; text-transform: uppercase; }
+.menu a { display: flex; align-items: baseline; gap: 16px; font: 500 clamp(44px, 12.5vw, 84px) / 1.16 var(--display); letter-spacing: -0.02em; }
+.menu a span { font: 400 13px/1 var(--mono); color: var(--concrete); letter-spacing: 0; }
+.menu a[aria-current] { font-style: italic; color: var(--red-lit); }
+.menu-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font: 400 13px/1 var(--mono); text-transform: uppercase; }
+
+@media (max-width: 1180px) {
+  .nav nav, .nav-tools { display: none; }
+  .nav-small { display: flex; }
+  .nav { transition: opacity 0.8s, transform 0.4s var(--out); }
+  .nav.is-tucked { transform: translateY(-100%); }
+}
+
+/* ---------- the pointer ---------- */
+.has-cursor, .has-cursor * { cursor: none !important; }
+.cursor { position: fixed; inset: 0 auto auto 0; width: 0; height: 0; margin: 0; padding: 0; border: 0; background: none; overflow: visible; pointer-events: none; opacity: 0; transition: opacity 0.2s; }
+.has-cursor .cursor { opacity: 1; }
+.cursor > * { position: absolute; top: 0; left: 0; }
+.cursor > *::before { content: ''; position: absolute; border-radius: 50%; transition: scale 0.35s var(--out), background 0.25s, border-color 0.25s, opacity 0.2s; }
+.cursor i::before { width: 28px; height: 28px; margin: -14px; border: 1.5px solid var(--amber); background: rgb(217 154 61 / 0.08); }
+/* The dark rim keeps the dot visible on paper, the light centre on black. */
+.cursor b::before { width: 5px; height: 5px; margin: -2.5px; background: var(--bone); box-shadow: 0 0 0 1px rgb(16 16 16 / 0.6); }
+.cursor.is-live i::before { scale: 1.3; background: rgb(217 154 61 / 0.4); }
+.cursor.is-live b::before { scale: 0; opacity: 0; }
+.cursor.is-down i::before { scale: 0.8; }
+/* The viewfinder and the loupe are pointers of their own. */
+.vf-on:not(.is-locked) .cursor, html:has(.journey.is-near) .cursor { visibility: hidden; }
+
+/* ---------- the director's viewfinder ---------- */
+@media (hover: hover) {
+  .vf-on:not(.is-locked), .vf-on:not(.is-locked) * { cursor: none !important; }
+}
+.vf { position: fixed; top: 0; left: 0; z-index: 80; pointer-events: none; color: var(--bone); mix-blend-mode: normal; box-shadow: 0 0 0 200vmax rgb(16 16 16 / 0.34); filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.9)); }
+.vf > i { position: absolute; width: 22px; height: 22px; border: solid currentColor; border-width: 2px 0 0 2px; }
+.vf > i:nth-of-type(1) { top: 0; left: 0; }
+.vf > i:nth-of-type(2) { top: 0; right: 0; rotate: 90deg; }
+.vf > i:nth-of-type(3) { bottom: 0; right: 0; rotate: 180deg; }
+.vf > i:nth-of-type(4) { bottom: 0; left: 0; rotate: 270deg; }
+.vf-cross { position: absolute; left: var(--px); top: var(--py); width: 26px; height: 26px; margin: -13px; border-radius: 50%; border: 1px solid currentColor; }
+.vf-cross::before, .vf-cross::after { content: ''; position: absolute; background: currentColor; }
+.vf-cross::before { left: 50%; top: -9px; bottom: -9px; width: 1px; }
+.vf-cross::after { top: 50%; left: -9px; right: -9px; height: 1px; }
+.vf span { position: absolute; font: 400 12px/1 var(--mono); background: var(--black); padding: 5px 7px; white-space: nowrap; }
+.vf-count { right: 10px; bottom: 10px; }
+.vf-label { left: 10px; top: 10px; }
+.vf-label em { display: inline-block; width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--concrete); margin-right: 8px; }
+.vf.is-locked > i { border-color: var(--red-lit); }
+.vf.is-locked .vf-label em { background: var(--red-lit); border-color: var(--red-lit); }
