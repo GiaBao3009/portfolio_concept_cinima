@@ -83,7 +83,9 @@
 .jframe { background-size: cover; background-position: center; transition: background-image 0.6s; }
 .strip-a { top: 50%; left: 174vw; margin: -112px 0 0 -1240px; rotate: 82deg; }
 .strip-c { top: 50%; left: 270vw; margin: -112px 0 0 -1240px; rotate: -76deg; }
-.strip-b { bottom: -5vh; left: -6vw; rotate: 0.7deg; transform-origin: 0 100%; }
+/* Lies level along the foot of the table, both rows of holes showing, so that its edge is where the dark of the next scene begins. */
+.strip-b { bottom: 0; left: -6vw; }
+.strip-b .strip-frame { width: clamp(170px, 24vh, 236px); }
 .print { position: absolute; display: flex; align-items: flex-end; gap: 2.6vw; z-index: 2; }
 .print-photo { position: relative; padding: 14px; background: #121110; box-shadow: 0 24px 60px rgb(16 16 16 / 0.35); }
 .print-photo .jframe { width: min(40vw, 78vh); aspect-ratio: 3/2; }
@@ -216,7 +218,9 @@
 [data-layout='pocket'] .strip-a, [data-layout='pocket'] .strip-c { top: 50svh; margin: 0; }
 [data-layout='pocket'] .strip-a { left: 211vw; rotate: 85deg; }
 [data-layout='pocket'] .strip-c { left: 341vw; rotate: -84deg; }
-[data-layout='pocket'] .strip-b { left: -112vw; bottom: calc(100lvh - 100svh - 22px); }
+/* Kept above the address bar. The dark below it fills the room that opens up when the bar slides away. */
+[data-layout='pocket'] .strip-b { left: -112vw; bottom: calc(100lvh - 100svh); box-shadow: 0 0 30px rgb(16 16 16 / 0.28), 0 130px 0 #121110; }
+[data-layout='pocket'] .strip-b .strip-frame { width: var(--strip); }
 [data-layout='pocket'] .print { top: calc(64px + 5svh); flex-direction: column; align-items: stretch; gap: 0; width: var(--photo); }
 [data-layout='pocket'] .print-1 { left: 104vw; } [data-layout='pocket'] .print-2 { left: 234vw; } [data-layout='pocket'] .print-3 { left: 364vw; }
 [data-layout='pocket'] .print-photo { padding: 10px; }

@@ -15,6 +15,14 @@ export default function Connection() {
   const down = useRef([0, 0])
   const { contact: t } = useT()
 
+  // The doorway is a large picture at the very end: not fetched with the page, but well before it is needed.
+  useEffect(() => {
+    const el = root.current!
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && (el.querySelector<HTMLImageElement>('.co-img')!.loading = 'eager'), { rootMargin: '300% 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
   useEffect(() => {
     if (calm) return
     const ctx = gsap.context(() => {
@@ -46,7 +54,7 @@ export default function Connection() {
     <section className="connection" id="contact" ref={root}>
       <div className="co-door">
         <div className="co-stage">
-          <img className="co-img" src="/frames/doorway.webp" alt={t.doorAlt} />
+          <img className="co-img" loading="lazy" src="/frames/doorway.webp" alt={t.doorAlt} />
           <h2>
             <span>{t.headline[0]}</span> <em>{t.headline[1]}</em>
           </h2>
