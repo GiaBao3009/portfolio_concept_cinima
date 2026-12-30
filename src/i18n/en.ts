@@ -1,8 +1,8 @@
 /** English. This file also defines the shape every other language has to fill. */
 export const en = {
   meta: {
-    title: 'The Art of Frame | Nguyen Duc Gia Bao, Creative Frontend Developer',
-    description: 'A life told through frames. The portfolio of Nguyen Duc Gia Bao, creative frontend developer based in Vietnam.',
+    title: 'The Art of Frame | Nguyen Duc Gia Bao, Frontend Developer',
+    description: 'A life told through frames. The portfolio of Nguyen Duc Gia Bao, frontend developer based in Vietnam.',
   },
   name: { first: 'NGUYEN', middle: 'DUC', given: 'GIA BAO', full: 'Nguyen Duc Gia Bao', short: 'Gia Bao' },
   nav: {
@@ -24,9 +24,9 @@ export const en = {
   },
   creator: {
     headline: ['The person behind', 'the frame.'],
-    role: 'Creative Frontend Developer',
+    role: 'Frontend Developer',
     message: 'I turn ideas into interactive digital experiences.',
-    credits: ['Based in Vietnam', 'Frontend Development', 'Interactive Experiences', 'Experimental Web Design'],
+    credits: ['Based in Vietnam', 'Frontend Development', 'Interactive Experiences', 'Motion and Effects'],
     portraitAlt: 'A backlit figure in profile, looking left, almost entirely in shadow',
   },
   journey: {

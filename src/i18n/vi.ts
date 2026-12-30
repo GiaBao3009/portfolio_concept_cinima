@@ -2,8 +2,8 @@ import type { Dict } from './en'
 
 export const vi: Dict = {
   meta: {
-    title: 'The Art of Frame | Nguyễn Đức Gia Bảo, Creative Frontend Developer',
-    description: 'Một cuộc đời được kể qua từng khung hình. Portfolio của Nguyễn Đức Gia Bảo, creative frontend developer tại Việt Nam.',
+    title: 'The Art of Frame | Nguyễn Đức Gia Bảo, Frontend Developer',
+    description: 'Một cuộc đời được kể qua từng khung hình. Portfolio của Nguyễn Đức Gia Bảo, frontend developer tại Việt Nam.',
   },
   name: { first: 'NGUYỄN', middle: 'ĐỨC', given: 'GIA BẢO', full: 'Nguyễn Đức Gia Bảo', short: 'Gia Bảo' },
   nav: {
@@ -25,9 +25,9 @@ export const vi: Dict = {
   },
   creator: {
     headline: ['Người đứng sau', 'khung hình.'],
-    role: 'Creative Frontend Developer',
+    role: 'Frontend Developer',
     message: 'Tôi biến ý tưởng thành những trải nghiệm số giàu tương tác.',
-    credits: ['Sống tại Việt Nam', 'Lập trình frontend', 'Trải nghiệm tương tác', 'Thiết kế web phá cách'],
+    credits: ['Sống tại Việt Nam', 'Lập trình frontend', 'Trải nghiệm tương tác', 'Hiệu ứng và chuyển động'],
     portraitAlt: 'Một người đứng ngược sáng, nhìn nghiêng sang trái, gần như chìm trong bóng tối',
   },
   journey: {
