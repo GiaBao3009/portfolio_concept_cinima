@@ -49,4 +49,4 @@ For visitors who ask for reduced motion they are switched off; the dust and the 
 
 ## Sharing card
 
-`public/og.jpg` is the picture shown when the link is pasted into a chat. Set `VITE_SITE_URL` in `.env` (or in the host's settings) to the site's full address before building; most apps ignore a picture without one.
+`public/og.jpg` is the picture shown when the link is pasted into a chat. Set `VITE_SITE_URL` in `.env` (or in the host's settings) to the site's full address before building; most apps ignore a picture without one. The canonical address, `robots.txt` and `sitemap.xml` are made from the same value.

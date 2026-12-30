@@ -6,8 +6,10 @@
     <meta name="theme-color" content="#101010" />
     <title>The Art of Frame | Nguyen Duc Gia Bao, Creative Frontend Developer</title>
     <meta name="description" content="A life told through frames. The portfolio of Nguyen Duc Gia Bao, creative frontend developer based in Vietnam." />
+    <link rel="canonical" href="%VITE_SITE_URL%/" />
     <!-- The card shown when the link is shared. It needs the full address of the site: see VITE_SITE_URL in .env. -->
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:title" content="Nguyễn Đức Gia Bảo, Creative Frontend Developer" />
     <meta property="og:description" content="The Art of Frame: a life told through frames." />
     <meta property="og:image" content="%VITE_SITE_URL%/og.jpg" />
@@ -15,10 +17,23 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="A figure in profile against the light, with the name Nguyễn Đức Gia Bảo" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- Tells search engines whose site this is, with and without the accents. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Nguyễn Đức Gia Bảo",
+        "alternateName": ["Nguyen Duc Gia Bao", "Gia Bao"],
+        "jobTitle": "Creative Frontend Developer",
+        "url": "%VITE_SITE_URL%/",
+        "sameAs": ["https://github.com/GiaBao3009"]
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
     <div id="root"></div>
+    <noscript>Nguyễn Đức Gia Bảo, Creative Frontend Developer. This site needs JavaScript to run. Email: nguyenducgiabao3009@gmail.com</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
