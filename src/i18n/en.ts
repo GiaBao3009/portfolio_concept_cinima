@@ -200,6 +200,38 @@ export const en = {
     colophonHint: 'Press the question mark to rewind',
     doorAlt: 'A figure standing in a tall doorway full of light',
   },
+  consent: {
+    label: 'Privacy choice',
+    body: 'This site has no tracking or advertising cookies. It only remembers the language you choose, if you agree.',
+    more: 'Privacy policy',
+    yes: 'Accept',
+    no: 'Decline',
+    film: 'Film',
+    director: 'Director',
+    call: { yes: 'Action!', no: 'Cut!' },
+  },
+  privacy: {
+    title: 'Privacy',
+    lede: 'What this site keeps, and what it doesn’t.',
+    credits: [
+      ['Cookies', 'Not used.'],
+      ['Analytics and ads', 'Not used.'],
+      ['Kept on your device', 'The language you choose, if you agree. Your choice to accept or decline is kept too, so you are not asked again.'],
+      ['Fonts, pictures, videos', 'Stored with the site. Nothing is loaded from third parties.'],
+      ['Viewfinder and sound', 'Effects only. Your camera and microphone are never used.'],
+      ['Email', 'If you write to me, I receive your address and your message.'],
+      ['GitHub', 'An outside site with its own privacy policy.'],
+    ],
+    host: ['Hosting', 'This site is hosted on Vercel, which receives your IP address and browser details in order to show you the page.', 'Vercel’s privacy policy'],
+    ask: 'Contact',
+    choice: 'Your choice',
+    state: {
+      yes: 'Your language is remembered on this device.',
+      no: 'Your language is not remembered.',
+      none: 'You have not chosen yet, so nothing is saved.',
+    },
+    updated: 'Last updated 30 December 2026',
+  },
   demo: {
     flow: {
       nodes: {

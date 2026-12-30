@@ -5,8 +5,10 @@ interface State {
   phase: Phase
   sound: boolean
   viewfinder: boolean
+  /** The privacy note is open. */
+  privacy: boolean
 }
-let state: State = { phase: 'dark', sound: false, viewfinder: false }
+let state: State = { phase: 'dark', sound: false, viewfinder: false, privacy: false }
 const subs = new Set<() => void>()
 
 export const getState = () => state

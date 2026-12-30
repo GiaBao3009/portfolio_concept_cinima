@@ -4,6 +4,7 @@ import type { ProjectId } from './content'
 import type { Spark } from './lib/burn'
 import { useLang } from './i18n'
 import { useLayout, useStore } from './lib/store'
+import Consent from './components/Consent'
 import Cursor from './components/Cursor'
 import Nav from './components/Nav'
 import Viewfinder from './components/Viewfinder'
@@ -13,6 +14,7 @@ import Journey from './scenes/Journey'
 import Works from './scenes/Works'
 import Connection from './scenes/Connection'
 import Breakdown from './scenes/Breakdown'
+import Privacy from './scenes/Privacy'
 
 export default function App() {
   const layout = useLayout()
@@ -37,6 +39,7 @@ export default function App() {
   return (
     <>
       <Nav />
+      <Consent />
       <main>
         <Awakening />
         <Creator key={`c${layout}`} />
@@ -46,6 +49,7 @@ export default function App() {
       </main>
       <div className="grain" aria-hidden="true" />
       <Breakdown id={open.id} spark={open.spark} onChange={(id) => setOpen({ id })} />
+      <Privacy />
       {viewfinder && <Viewfinder />}
       <Cursor />
     </>

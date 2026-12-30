@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react'
 import { en } from './en'
 import type { Dict } from './en'
 import { vi } from './vi'
+import { recall, remember } from '../lib/consent'
 
 /** To add a language: write its file, then add it here. The type checker lists anything missing. */
 export const languages = {
@@ -15,16 +16,13 @@ const isLang = (x: string | null): x is Lang => !!x && x in languages
 function initial(): Lang {
   const url = new URLSearchParams(location.search).get('lang')
   if (isLang(url)) return url
-  try {
-    const saved = localStorage.getItem(KEY)
-    if (isLang(saved)) return saved
-  } catch {
-    /* storage blocked: fall through */
-  }
-  return 'en'
+  const saved = recall(KEY)
+  return isLang(saved) ? saved : 'en'
 }
 
 let lang = initial()
+// Noted, not written: a link that asks for a language does not replace the one the visitor chose.
+remember(KEY, lang, false)
 const subs = new Set<() => void>()
 
 function apply() {
@@ -38,11 +36,7 @@ apply()
 export function setLang(next: Lang) {
   if (next === lang) return
   lang = next
-  try {
-    localStorage.setItem(KEY, next)
-  } catch {
-    /* storage blocked: the choice lasts for this visit */
-  }
+  remember(KEY, next)
   const url = new URL(location.href)
   if (url.searchParams.has('lang')) {
     url.searchParams.set('lang', next)

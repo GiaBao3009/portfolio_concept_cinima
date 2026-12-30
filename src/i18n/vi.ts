@@ -201,6 +201,38 @@ export const vi: Dict = {
     colophonHint: 'Bấm dấu hỏi để tua lại từ đầu',
     doorAlt: 'Một người đứng trong khung cửa cao ngập ánh sáng',
   },
+  consent: {
+    label: 'Lựa chọn quyền riêng tư',
+    body: 'Trang web này không dùng cookie theo dõi hay quảng cáo, chỉ ghi nhớ ngôn ngữ bạn chọn nếu bạn đồng ý.',
+    more: 'Chính sách quyền riêng tư',
+    yes: 'Đồng ý',
+    no: 'Từ chối',
+    film: 'Phim',
+    director: 'Đạo diễn',
+    call: { yes: 'Action!', no: 'Cắt!' },
+  },
+  privacy: {
+    title: 'Quyền riêng tư',
+    lede: 'Những gì trang web này lưu lại, và những gì không.',
+    credits: [
+      ['Cookie', 'Không sử dụng.'],
+      ['Phân tích và quảng cáo', 'Không sử dụng.'],
+      ['Lưu trên thiết bị của bạn', 'Ngôn ngữ bạn chọn, nếu bạn đồng ý. Việc bạn đồng ý hay từ chối cũng được lưu để không phải hỏi lại.'],
+      ['Phông chữ, hình ảnh, video', 'Lưu trữ cùng trang web, không tải từ bên thứ ba.'],
+      ['Kính ngắm và âm thanh', 'Chỉ là hiệu ứng, không truy cập camera hay micro của bạn.'],
+      ['Email', 'Khi bạn gửi email, tôi nhận được địa chỉ và nội dung thư của bạn.'],
+      ['GitHub', 'Là trang bên ngoài, có chính sách quyền riêng tư riêng.'],
+    ],
+    host: ['Máy chủ', 'Trang web được đặt trên Vercel. Vercel nhận địa chỉ IP và thông tin trình duyệt của bạn để hiển thị trang.', 'Chính sách quyền riêng tư của Vercel'],
+    ask: 'Liên hệ',
+    choice: 'Lựa chọn của bạn',
+    state: {
+      yes: 'Ngôn ngữ của bạn đang được ghi nhớ trên thiết bị này.',
+      no: 'Ngôn ngữ của bạn không được ghi nhớ.',
+      none: 'Bạn chưa chọn nên chưa có gì được lưu.',
+    },
+    updated: 'Cập nhật ngày 30/12/2026',
+  },
   demo: {
     flow: {
       nodes: {

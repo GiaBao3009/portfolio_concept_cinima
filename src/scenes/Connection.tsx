@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import FilmLoop from '../components/FilmLoop'
 import { contacts } from '../content'
 import { useT } from '../i18n'
-import { lead, useCalm, useLayout } from '../lib/store'
+import { lead, setState, useCalm, useLayout } from '../lib/store'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -13,7 +13,7 @@ export default function Connection() {
   const calm = useCalm()
   const layout = useLayout()
   const down = useRef([0, 0])
-  const { contact: t } = useT()
+  const { contact: t, privacy } = useT()
 
   // The doorway is a large picture at the very end: not fetched with the page, but well before it is needed.
   useEffect(() => {
@@ -99,6 +99,7 @@ export default function Connection() {
         <p className="co-colophon">
           <span>{t.colophon}</span>
           <span>{t.colophonHint}</span>
+          <button onClick={() => setState({ privacy: true })}>{privacy.title}</button>
         </p>
       </div>
     </section>

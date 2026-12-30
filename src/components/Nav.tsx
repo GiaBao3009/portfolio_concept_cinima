@@ -214,6 +214,9 @@ export default function Nav() {
         </ol>
         <div className="menu-tools">
           {toggles}
+          <button className="menu-privacy" onClick={() => (setMenu(false), setState({ privacy: true }))}>
+            {t.privacy.title}
+          </button>
         </div>
       </dialog>
     </>
